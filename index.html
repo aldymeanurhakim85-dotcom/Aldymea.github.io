@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Modern - Slide Fungsi Mobil</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#9aa4b2;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef6;background:linear-gradient(180deg,#071029 0%, #071b2b 100%);min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .wrap{width:980px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(2,6,23,0.6);display:grid;grid-template-columns:320px 1fr;gap:20px}
+
+    /* Sidebar / Login */
+    .sidebar{background:var(--card);padding:20px;border-radius:12px;min-height:360px;display:flex;flex-direction:column;gap:16px}
+    h1.logo{margin:0;font-size:18px;letter-spacing:0.6px}
+    .subtitle{color:var(--muted);font-size:13px}
+    .login-card{background:var(--glass);padding:14px;border-radius:10px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text], input[type=password]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-top:6px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer;margin-top:10px}
+    .small{font-size:12px;color:var(--muted)}
+
+    /* Slide area */
+    .stage{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:18px;border-radius:12px;min-height:360px;position:relative;overflow:hidden}
+    .slides{height:100%;display:flex;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+    .slide{min-width:100%;padding:26px;display:flex;gap:20px;align-items:center}
+    .card-left{flex:1}
+    .card-right{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;padding:18px;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+    .title{font-size:22px;margin:0 0 8px}
+    .desc{color:var(--muted);line-height:1.5}
+
+    /* controls */
+    .controls{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:10px;align-items:center}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.08);cursor:pointer}
+    .dot.active{background:var(--accent);box-shadow:0 4px 14px rgba(124,58,237,0.18)}
+    .arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,0.03);cursor:pointer}
+    .arrow.left{left:12px}
+    .arrow.right{right:12px}
+
+    footer.info{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* responsive */
+    @media (max-width:820px){.wrap{grid-template-columns:1fr;}
+      .arrow{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div>
+        <h1 class="logo">MODERN CAR SLIDES</h1>
+        <div class="subtitle">Halaman slide edukasi - tiap slide menjelaskan fungsi sebuah mobil</div>
+      </div>
+
+      <div class="login-card" id="loginCard">
+        <div class="small">Masuk untuk mengakses fitur presentasi</div>
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="masukkan username" autocomplete="off">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="masukkan password">
+        <button class="btn" id="loginBtn">Masuk</button>
+        <div class="small" style="margin-top:8px">Default: <strong>user</strong> / <strong>1234</strong></div>
+      </div>
+
+      <div id="meta" style="display:none">
+        <div class="small">Status: <strong id="statusText">Terautentikasi</strong></div>
+        <button class="btn" id="logoutBtn" style="background:#ef4444">Keluar</button>
+      </div>
+
+      <div style="margin-top:auto">
+        <div class="small">Petunjuk:</div>
+        <ul class="small" style="padding-left:18px;margin:6px 0">
+          <li>Gunakan tombol panah atau titik di bawah untuk berpindah slide.</li>
+          <li>Tiap slide berisi judul dan penjelasan fungsi mobil.</li>
+          <li>Ini adalah contoh client-side (bukan untuk produksi).</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="arrow left" id="prev" title="Prev">◀</div>
+      <div class="arrow right" id="next" title="Next">▶</div>
+
+      <div class="slides" id="slides">
+        <!-- Slide 1 -->
+        <section class="slide" data-title="Transportasi Utama">
+          <div class="card-left">
+            <h2 class="title">Transportasi Utama</h2>
+            <p class="desc">Fungsi utama mobil adalah sebagai alat transportasi yang memudahkan mobilitas pribadi dan keluarga—bergerak dari satu lokasi ke lokasi lain dengan nyaman dan cepat dibanding berjalan kaki atau bersepeda ketika jaraknya jauh.</p>
+          </div>
+          <div class="card-right">
+            <strong>Contoh penggunaan:</strong>
+            <p class="desc">Perjalanan harian ke kantor, antar-jemput anak, dan perjalanan jauh antar kota.</p>
+          </div>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide" data-title="Kargo & Angkut Barang">
+          <div class="card-left">
+            <h2 class="title">Kargo &amp; Angkut Barang</h2>
+            <p class="desc">Mobil juga berfungsi untuk membawa barang—dari belanja harian hingga pengangkutan peralatan. Jenis seperti pick-up atau van didesain khusus untuk kapasitas kargo lebih besar.</p>
+          </div>
+          <div class="card-right">
+            <strong>Manfaat:</strong>
+            <p class="desc">Mempermudah logistik kecil, usaha rumahan, dan pemindahan barang tanpa harus menyewa truk besar.</p>
+          </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide" data-title="Keselamatan & Perlindungan">
+          <div class="card-left">
+            <h2 class="title">Keselamatan &amp; Perlindungan</h2>
+            <p class="desc">Mobil modern dilengkapi fitur keselamatan seperti sabuk pengaman, airbag, sistem pengereman ABS, serta bantuan pengemudi (ADAS) yang meningkatkan perlindungan bagi pengemudi dan penumpang.</p>
+          </div>
+          <div class="card-right">
+            <strong>Fitur penting:</strong>
+            <p class="desc">Sistem pengereman, struktur bodi yang menyerap benturan, kontrol traksi, dan fitur bantuan jalur.</p>
+          </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide" data-title="Kenyamanan & Hiburan">
+          <div class="card-left">
+            <h2 class="title">Kenyamanan &amp; Hiburan</h2>
+            <p class="desc">Mobil memberikan kenyamanan seperti AC, kursi ergonomis, serta sistem audio dan infotainment. Untuk perjalanan jauh, kenyamanan ini mengurangi lelah dan meningkatkan pengalaman berkendara.</p>
+          </div>
+          <div class="card-right">
+            <strong>Contoh:</strong>
+            <p class="desc">Sistem navigasi, konektivitas Bluetooth, kontrol iklim otomatis, dan kursi dengan pengaturan elektronik.</p>
+          </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide" data-title="Mobilitas Komersial">
+          <div class="card-left">
+            <h2 class="title">Mobilitas Komersial</h2>
+            <p class="desc">Dalam konteks bisnis, mobil dipakai untuk layanan taksi, pengantaran barang, layanan kurir, dan transportasi pelanggan—mendukung ekonomi lokal dan layanan berbasis kendaraan.</p>
+          </div>
+          <div class="card-right">
+            <strong>Peran ekonomi:</strong>
+            <p class="desc">Menyediakan lapangan kerja, mendukung UMKM, serta mempercepat distribusi barang dan jasa.</p>
+          </div>
+        </section>
+
+        <!-- Slide 6 -->
+        <section class="slide" data-title="Teknologi & Inovasi">
+          <div class="card-left">
+            <h2 class="title">Teknologi &amp; Inovasi</h2>
+            <p class="desc">Mobil menjadi platform teknologi: dari hybrid &amp; listrik hingga fitur otonom. Perkembangan ini mengubah cara kita bepergian dan mengurangi emisi bila diadopsi secara luas.</p>
+          </div>
+          <div class="card-right">
+            <strong>Masa depan:</strong>
+            <p class="desc">Kendaraan listrik (EV), integrasi kota pintar, dan komunikasi vehicle-to-everything (V2X).</p>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="controls" id="controls"></div>
+
+      <footer class="info">
+        <div id="slideTitle">Silakan masuk untuk melihat slide</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Simple client-side auth (demo only)
+    const correct = {user:'user', pass:'1234'};
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginCard = document.getElementById('loginCard');
+    const meta = document.getElementById('meta');
+    const statusText = document.getElementById('statusText');
+    const slidesEl = document.getElementById('slides');
+    const controlsEl = document.getElementById('controls');
+    const slideTitle = document.getElementById('slideTitle');
+    const stage = document.getElementById('stage');
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let index = 0;
+
+    function renderDots(){
+      controlsEl.innerHTML = '';
+      slides.forEach((s,i)=>{
+        const d = document.createElement('div');
+        d.className='dot'+(i===index?' active':'');
+        d.title = s.dataset.title;
+        d.addEventListener('click', ()=>{ goTo(i) });
+        controlsEl.appendChild(d);
+      });
+    }
+
+    function update(){
+      slidesEl.style.transform = `translateX(-${index*100}%)`;
+      renderDots();
+      slideTitle.textContent = slides[index].dataset.title || '';
+    }
+
+    function goTo(i){ index = (i+slides.length)%slides.length; update(); }
+
+    document.getElementById('prev').addEventListener('click', ()=>goTo(index-1));
+    document.getElementById('next').addEventListener('click', ()=>goTo(index+1));
+
+    // keyboard navigation
+    document.addEventListener('keydown',(e)=>{
+      if(!isAuthed()) return;
+      if(e.key==='ArrowRight') goTo(index+1);
+      if(e.key==='ArrowLeft') goTo(index-1);
+    });
+
+    function isAuthed(){ return sessionStorage.getItem('authed') === '1'; }
+
+    function showStage(show){
+      if(show){
+        stage.querySelector('.slides').style.display='flex';
+        loginCard.style.display='none';
+        meta.style.display='block';
+        update();
+      } else {
+        stage.querySelector('.slides').style.display='none';
+        loginCard.style.display='block';
+        meta.style.display='none';
+        slideTitle.textContent = 'Silakan masuk untuk melihat slide';
+      }
+    }
+
+    loginBtn.addEventListener('click', ()=>{
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      if(u===correct.user && p===correct.pass){
+        sessionStorage.setItem('authed','1');
+        statusText.textContent = 'Terautentikasi sebagai ' + u;
+        showStage(true);
+      } else {
+        alert('Username atau password salah. Coba: user / 1234');
+      }
+    });
+
+    logoutBtn.addEventListener('click', ()=>{
+      sessionStorage.removeItem('authed');
+      showStage(false);
+    });
+
+    // inisialisasi
+    if(isAuthed()){
+      statusText.textContent = 'Terautentikasi';
+      showStage(true);
+    } else showStage(false);
+
+    // build initial dots (will be updated on show)
+    renderDots();
+  </script>
+</body>
+</html>
